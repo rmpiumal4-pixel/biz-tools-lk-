@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Calculator — Biz Tools LK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar injected by common.js -->
+
+  <div class="container">
+
+    <div class="page-header">
+      <h1>📊 Profit Calculator</h1>
+      <p>Find out your profit and margin instantly</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Enter Prices</div>
+
+      <div class="form-group">
+        <label>Cost Price (Rs.)</label>
+        <input type="number" id="cost-price" placeholder="0.00" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="form-group">
+        <label>Selling Price (Rs.)</label>
+        <input type="number" id="sell-price" placeholder="0.00" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="form-group">
+        <label>Quantity (optional)</label>
+        <input type="number" id="quantity" placeholder="1" min="1" step="1" inputmode="numeric" value="1">
+      </div>
+
+      <button class="btn btn-primary btn-full" id="calc-btn" style="margin-top:0.5rem;">Calculate Profit</button>
+    </div>
+
+    <!-- Result -->
+    <div id="result-section" style="display:none;">
+
+      <div class="calc-result">
+        <div class="result-label">Net Profit</div>
+        <div class="result-value" id="res-profit">Rs. 0.00</div>
+        <div class="result-sub" id="res-sub">per unit</div>
+      </div>
+
+      <div class="calc-grid" style="margin-top:0.75rem;">
+        <div class="calc-result calc-mini">
+          <div class="result-label">Profit Margin</div>
+          <div class="result-value" id="res-margin">0%</div>
+          <div class="result-sub">of selling price</div>
+        </div>
+        <div class="calc-result calc-mini">
+          <div class="result-label">Markup</div>
+          <div class="result-value" id="res-markup">0%</div>
+          <div class="result-sub">on cost price</div>
+        </div>
+      </div>
+
+      <div class="card" id="breakdown-card" style="margin-top:0.75rem;">
+        <div class="card-title">Breakdown</div>
+        <div class="totals-row">
+          <span>Cost Price</span>
+          <span id="bd-cost">Rs. 0.00</span>
+        </div>
+        <div class="totals-row">
+          <span>Selling Price</span>
+          <span id="bd-sell">Rs. 0.00</span>
+        </div>
+        <div class="totals-row" id="bd-qty-row" style="display:none;">
+          <span>Quantity</span>
+          <span id="bd-qty">1</span>
+        </div>
+        <div class="totals-row" id="bd-total-row" style="display:none;">
+          <span>Total Revenue</span>
+          <span id="bd-revenue">Rs. 0.00</span>
+        </div>
+        <div class="totals-row" id="bd-total-cost-row" style="display:none;">
+          <span>Total Cost</span>
+          <span id="bd-total-cost">Rs. 0.00</span>
+        </div>
+        <div class="totals-row grand-total">
+          <span id="bd-profit-label">Profit (1 unit)</span>
+          <span id="bd-profit">Rs. 0.00</span>
+        </div>
+      </div>
+
+      <!-- Loss Warning -->
+      <div class="card" id="loss-warning" style="display:none; border-left:4px solid var(--danger); background:var(--danger-light);">
+        <p style="color:var(--danger); font-weight:700; font-size:0.9rem;">⚠ You are selling at a loss!</p>
+        <p style="color:var(--danger); font-size:0.82rem; margin-top:4px;">Your selling price is lower than the cost price. Increase the selling price to make a profit.</p>
+      </div>
+
+      <button class="btn btn-outline btn-full" id="reset-btn" style="margin-top:0.5rem;">🔄 Calculate Again</button>
+    </div>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/profit.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotation Generator — Biz Tools LK</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar injected by common.js -->
+
+  <div class="container">
+
+    <div class="page-header">
+      <h1>📋 Quotation Generator</h1>
+      <p>Create and share professional price quotes</p>
+    </div>
+
+    <!-- Business Profile Banner -->
+    <div class="profile-banner" id="profile-banner">
+      <div>
+        <div class="biz-name">Loading...</div>
+        <div class="biz-sub"></div>
+      </div>
+      <button class="btn-edit-profile" id="edit-profile-banner-btn">Edit</button>
+    </div>
+
+    <!-- Quotation Details -->
+    <div class="card">
+      <div class="card-title">Quotation Details</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Quotation No.</label>
+          <input type="text" id="quote-number" readonly>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="quote-date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Valid Until</label>
+          <input type="date" id="quote-valid">
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="quote-status">
+            <option value="Pending">Pending</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Details -->
+    <div class="card">
+      <div class="card-title">Quote To</div>
+      <div class="form-group">
+        <label>Customer Name</label>
+        <input type="text" id="cust-name" placeholder="e.g. Nimal Perera" maxlength="80">
+      </div>
+      <div class="form-group">
+        <label>Customer Phone (optional)</label>
+        <input type="tel" id="cust-phone" placeholder="e.g. 077 123 4567" maxlength="20">
+      </div>
+      <div class="form-group">
+        <label>Customer Address (optional)</label>
+        <textarea id="cust-address" placeholder="Customer address..." maxlength="200"></textarea>
+      </div>
+    </div>
+
+    <!-- Items Table -->
+    <div class="card">
+      <div class="card-title">Items</div>
+      <div style="overflow-x:auto;">
+        <table class="items-table" id="items-table">
+          <thead>
+            <tr>
+              <th style="min-width:140px;">Description</th>
+              <th style="width:60px;">Qty</th>
+              <th style="width:90px;">Unit Price</th>
+              <th style="width:80px;text-align:right;">Total</th>
+              <th style="width:36px;"></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-outline btn-sm" id="add-row-btn" style="margin-top:0.6rem;">+ Add Item</button>
+
+      <!-- VAT Toggle -->
+      <div class="vat-row" style="margin-top:1rem;">
+        <label class="toggle-switch">
+          <input type="checkbox" id="vat-toggle">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="vat-label">Add VAT</span>
+        <div class="vat-input-wrap" id="vat-input-wrap" style="display:none;">
+          <input type="number" id="vat-rate" value="18" min="0" max="100" step="0.5"> %
+        </div>
+      </div>
+
+      <!-- Totals -->
+      <div class="totals-box">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span id="subtotal">Rs. 0.00</span>
+        </div>
+        <div class="totals-row" id="vat-row-display" style="display:none;">
+          <span>VAT (<span id="vat-pct-label">18</span>%)</span>
+          <span id="vat-amount">Rs. 0.00</span>
+        </div>
+        <div class="totals-row grand-total">
+          <span>Total</span>
+          <span id="grand-total">Rs. 0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terms & Notes -->
+    <div class="card">
+      <div class="card-title">Terms & Notes (optional)</div>
+      <div class="form-group">
+        <textarea id="quote-notes" placeholder="e.g. This quotation is valid for 7 days. Prices subject to change." maxlength="400"></textarea>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button class="btn btn-primary" id="pdf-btn">⬇ Download PDF</button>
+      <button class="btn btn-whatsapp" id="wa-btn">📲 Share on WhatsApp</button>
+      <button class="btn btn-outline" id="reset-btn">🗑 Clear</button>
+    </div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/quotation.js"></script>
+</body>
+</html>

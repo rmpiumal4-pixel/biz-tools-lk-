@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free business tools for Sri Lankan small businesses — Invoice, Quotation, Profit & Price Calculator.">
+  <title>Biz Tools LK</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .tip-box {
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      margin-top: 1.5rem;
+      border-left: 3px solid var(--green-light);
+    }
+
+    .tip-box p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .tip-box strong { color: var(--text-primary); }
+
+    /* ── Donation Section ── */
+    .donate-section {
+      margin-top: 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .donate-header {
+      background: linear-gradient(135deg, #020A04 0%, #003B1F 100%);
+      border-bottom: 1px solid rgba(0,200,80,0.15);
+      padding: 1.1rem 1.25rem;
+      text-align: center;
+    }
+
+    .donate-header .donate-emoji { font-size: 1.8rem; display: block; margin-bottom: 6px; }
+
+    .donate-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .donate-header p {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .donate-body { padding: 1rem 1.25rem; background: var(--surface); }
+
+    .donate-method {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .donate-method-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green-light);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .donate-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .donate-row:last-child { border-bottom: none; }
+
+    .donate-row .d-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      width: 90px;
+    }
+
+    .donate-row .d-value {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .btn-wa-donate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-wa-donate:hover { background: #1ebe5c; color: #fff; }
+
+    .donate-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar injected by common.js -->
+
+  <div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+      <span class="gold-tag">Free · No login · Works offline</span>
+      <h2>Tools for your shop,<br>built for Sri Lanka 🇱🇰</h2>
+      <p>Make invoices, quotations &amp; calculate profits — right from your phone. No sign-up needed.</p>
+    </div>
+
+    <!-- Tools Grid -->
+    <p class="section-label">Your Tools</p>
+
+    <div class="home-grid">
+      <a href="invoice.html" class="tool-card">
+        <span class="tool-icon">🧾</span>
+        <span class="tool-name">Invoice</span>
+        <span class="tool-desc">Create &amp; send professional invoices</span>
+      </a>
+      <a href="quotation.html" class="tool-card">
+        <span class="tool-icon">📋</span>
+        <span class="tool-name">Quotation</span>
+        <span class="tool-desc">Send price quotes to customers</span>
+      </a>
+      <a href="profit.html" class="tool-card">
+        <span class="tool-icon">📊</span>
+        <span class="tool-name">Profit Calc</span>
+        <span class="tool-desc">Know your profit &amp; margin fast</span>
+      </a>
+      <a href="price.html" class="tool-card">
+        <span class="tool-icon">🏷️</span>
+        <span class="tool-name">Price Calc</span>
+        <span class="tool-desc">Set the right selling price</span>
+      </a>
+    </div>
+
+    <!-- Tip -->
+    <div class="tip-box">
+      <p>💡 <strong>First time?</strong> Tap <strong>⚙ Profile</strong> at the top to save your business name, phone &amp; address — it will auto-fill on every invoice and quotation.</p>
+    </div>
+
+    <!-- Donation Section -->
+    <div class="donate-section">
+
+      <div class="donate-header">
+        <h3>Keep This Tool Free</h3>
+        <p>Biz Tools LK was built to help small Sri Lankan businesses — completely free, no ads, no login.<br><br>
+        If this saved you time or helped your shop, a small donation keeps the project alive and growing.</p>
+      </div>
+
+      <div class="donate-body">
+
+        <!-- Bank Transfer -->
+        <div class="donate-method">
+          <div class="donate-method-title">🏦 Bank Transfer</div>
+          <div class="donate-row">
+            <span class="d-label">Bank</span>
+            <span class="d-value">BOC</span>
+          </div>
+          <div class="donate-row">
+            <span class="d-label">Name</span>
+            <span class="d-value">R M P P RAJAPAKSHA</span>
+          </div>
+          <div class="donate-row">
+            <span class="d-label">Account No.</span>
+            <span class="d-value">94465374</span>
+          </div>
+          <div class="donate-row">
+            <span class="d-label">Branch</span>
+            <span class="d-value">HALDUMMULLA(463)</span>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <a class="btn-wa-donate" href="https://wa.me/94721837933?text=Hi!%20I%20want%20to%20support%20Biz%20Tools%20LK%20%F0%9F%8D%B5" target="_blank">
+          📲 Let me know after sending — WhatsApp
+        </a>
+
+        <p class="donate-note">Any amount makes a difference 🙏<br>Even sharing this app with another shop owner helps!</p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/common.js"></script>
+</body>
+</html>
