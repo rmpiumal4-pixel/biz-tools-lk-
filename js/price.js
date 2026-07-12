@@ -1,71 +1,144 @@
+/* =============================================
+   Biz Tools LK — price.js
+   Price Calculator logic
+   ============================================= */
+
 'use strict';
 
-const costInput   = document.getElementById('cost-price');
-const sellInput   = document.getElementById('sell-price');
-const qtyInput    = document.getElementById('quantity');
-const calcBtn     = document.getElementById('calc-btn');
-const resetBtn    = document.getElementById('reset-btn');
-const resultSec   = document.getElementById('result-section');
-const lossWarning = document.getElementById('loss-warning');
+let currentMode = 'markup';
 
-function calculate() {
-  const cost = parseFloat(costInput.value) || 0;
-  const sell = parseFloat(sellInput.value) || 0;
-  const qty  = parseInt(qtyInput.value)    || 1;
+function switchMode(mode) {
+  currentMode = mode;
+  ['markup', 'margin', 'reverse'].forEach(m => {
+    document.getElementById('mode-' + m).style.display = m === mode ? 'block' : 'none';
+    document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+  });
+  document.getElementById('price-result').style.display = 'none';
+}
 
-  if (!cost && !sell) { showToast('⚠ Enter cost and selling price!'); return; }
-  if (!cost) { showToast('⚠ Enter the cost price!'); return; }
-  if (!sell) { showToast('⚠ Enter the selling price!'); return; }
+function showResult({ mainLabel, mainValue, mini1Label, mini1Val, mini2Label, mini2Val,
+                      sum1Label, sum1Val, sum2Label, sum2Val, sumProfit, sum3Label, sum3Val }) {
+  document.getElementById('price-result-label').textContent = mainLabel;
+  document.getElementById('price-result-value').textContent = mainValue;
+  document.getElementById('mini-label-1').textContent = mini1Label;
+  document.getElementById('mini-val-1').textContent   = mini1Val;
+  document.getElementById('mini-label-2').textContent = mini2Label;
+  document.getElementById('mini-val-2').textContent   = mini2Val;
+  document.getElementById('sum-label-1').textContent  = sum1Label;
+  document.getElementById('sum-val-1').textContent    = sum1Val;
+  document.getElementById('sum-label-2').textContent  = sum2Label;
+  document.getElementById('sum-val-2').textContent    = sum2Val;
+  document.getElementById('sum-profit').textContent   = sumProfit;
+  document.getElementById('sum-label-3').textContent  = sum3Label;
+  document.getElementById('sum-val-3').textContent    = sum3Val;
 
-  const profitPerUnit = sell - cost;
-  const margin  = sell !== 0 ? (profitPerUnit / sell) * 100 : 0;
-  const markup  = cost !== 0 ? (profitPerUnit / cost) * 100 : 0;
-  const totalProfit  = profitPerUnit * qty;
-  const totalRevenue = sell * qty;
-  const totalCost    = cost * qty;
+  const resultEl = document.getElementById('price-result');
+  resultEl.style.display = 'block';
+  resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
-  document.getElementById('res-profit').textContent = formatLKR(Math.abs(profitPerUnit));
-  document.getElementById('res-sub').textContent    = profitPerUnit < 0 ? 'loss per unit' : 'per unit';
-  document.getElementById('res-margin').textContent = margin.toFixed(1) + '%';
-  document.getElementById('res-markup').textContent = markup.toFixed(1) + '%';
+/* --- Mode 1: Cost + Markup % → Selling Price --- */
+function calcMarkup() {
+  const cost   = parseFloat(document.getElementById('mk-cost').value)   || 0;
+  const markup = parseFloat(document.getElementById('mk-markup').value) || 0;
 
-  document.getElementById('bd-cost').textContent = formatLKR(cost);
-  document.getElementById('bd-sell').textContent = formatLKR(sell);
+  if (!cost)   { showToast('⚠ Enter the cost price!'); return; }
+  if (!markup) { showToast('⚠ Enter the markup %!');   return; }
 
-  const bdQtyRow       = document.getElementById('bd-qty-row');
-  const bdTotalRow     = document.getElementById('bd-total-row');
-  const bdTotalCostRow = document.getElementById('bd-total-cost-row');
+  const profit = cost * (markup / 100);
+  const sell   = cost + profit;
+  const margin = (profit / sell) * 100;
 
-  if (qty > 1) {
-    document.getElementById('bd-qty').textContent        = qty;
-    document.getElementById('bd-revenue').textContent    = formatLKR(totalRevenue);
-    document.getElementById('bd-total-cost').textContent = formatLKR(totalCost);
-    bdQtyRow.style.display = bdTotalRow.style.display = bdTotalCostRow.style.display = 'flex';
-    document.getElementById('bd-profit-label').textContent = `Profit (${qty} units)`;
-    document.getElementById('bd-profit').textContent       = formatLKR(Math.abs(totalProfit));
-  } else {
-    bdQtyRow.style.display = bdTotalRow.style.display = bdTotalCostRow.style.display = 'none';
-    document.getElementById('bd-profit-label').textContent = 'Profit (1 unit)';
-    document.getElementById('bd-profit').textContent       = formatLKR(Math.abs(profitPerUnit));
+  showResult({
+    mainLabel: 'Selling Price',
+    mainValue: formatLKR(sell),
+    mini1Label: 'Profit Amount',
+    mini1Val:   formatLKR(profit),
+    mini2Label: 'Profit Margin',
+    mini2Val:   margin.toFixed(1) + '%',
+    sum1Label: 'Cost Price',
+    sum1Val:   formatLKR(cost),
+    sum2Label: 'Markup',
+    sum2Val:   markup.toFixed(1) + '%',
+    sumProfit: formatLKR(profit),
+    sum3Label: 'Selling Price',
+    sum3Val:   formatLKR(sell),
+  });
+}
+
+/* --- Mode 2: Cost + Margin % → Selling Price --- */
+function calcMargin() {
+  const cost   = parseFloat(document.getElementById('mg-cost').value)   || 0;
+  const margin = parseFloat(document.getElementById('mg-margin').value) || 0;
+
+  if (!cost)         { showToast('⚠ Enter the cost price!');         return; }
+  if (!margin)       { showToast('⚠ Enter the target margin %!');    return; }
+  if (margin >= 100) { showToast('⚠ Margin must be less than 100%!'); return; }
+
+  const sell   = cost / (1 - margin / 100);
+  const profit = sell - cost;
+  const markup = (profit / cost) * 100;
+
+  showResult({
+    mainLabel: 'Selling Price',
+    mainValue: formatLKR(sell),
+    mini1Label: 'Profit Amount',
+    mini1Val:   formatLKR(profit),
+    mini2Label: 'Markup %',
+    mini2Val:   markup.toFixed(1) + '%',
+    sum1Label: 'Cost Price',
+    sum1Val:   formatLKR(cost),
+    sum2Label: 'Target Margin',
+    sum2Val:   margin.toFixed(1) + '%',
+    sumProfit: formatLKR(profit),
+    sum3Label: 'Selling Price',
+    sum3Val:   formatLKR(sell),
+  });
+}
+
+/* --- Mode 3: Selling Price + Margin % → Cost Price --- */
+function calcReverse() {
+  const sell   = parseFloat(document.getElementById('rv-sell').value)   || 0;
+  const margin = parseFloat(document.getElementById('rv-margin').value) || 0;
+
+  if (!sell)         { showToast('⚠ Enter the selling price!');        return; }
+  if (!margin)       { showToast('⚠ Enter the profit margin %!');      return; }
+  if (margin >= 100) { showToast('⚠ Margin must be less than 100%!'); return; }
+
+  const cost   = sell * (1 - margin / 100);
+  const profit = sell - cost;
+  const markup = (profit / cost) * 100;
+
+  showResult({
+    mainLabel: 'Cost Price',
+    mainValue: formatLKR(cost),
+    mini1Label: 'Profit Amount',
+    mini1Val:   formatLKR(profit),
+    mini2Label: 'Markup %',
+    mini2Val:   markup.toFixed(1) + '%',
+    sum1Label: 'Selling Price',
+    sum1Val:   formatLKR(sell),
+    sum2Label: 'Profit Margin',
+    sum2Val:   margin.toFixed(1) + '%',
+    sumProfit: formatLKR(profit),
+    sum3Label: 'Max Cost Price',
+    sum3Val:   formatLKR(cost),
+  });
+}
+
+function resetPrice() {
+  document.getElementById('price-result').style.display = 'none';
+  ['mk-cost','mk-markup','mg-cost','mg-margin','rv-sell','rv-margin'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+/* Enter key support */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (currentMode === 'markup')  calcMarkup();
+    if (currentMode === 'margin')  calcMargin();
+    if (currentMode === 'reverse') calcReverse();
   }
-
-  lossWarning.style.display = profitPerUnit < 0 ? 'block' : 'none';
-
-  // Bug fix: --gold → --c-glow (updated CSS variable)
-  document.getElementById('res-profit').style.color = profitPerUnit < 0 ? '#ff6b6b' : 'var(--c-glow)';
-
-  resultSec.style.display = 'block';
-  resultSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-
-function reset() {
-  costInput.value = ''; sellInput.value = ''; qtyInput.value = '1';
-  resultSec.style.display = 'none';
-  costInput.focus();
-}
-
-calcBtn.addEventListener('click', calculate);
-resetBtn.addEventListener('click', reset);
-[costInput, sellInput, qtyInput].forEach(inp => {
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
 });
